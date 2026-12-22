@@ -27,20 +27,21 @@
 / {
     chosen {
         zmk,physical-layout = &lalapadgen2mini_physical_layout;
-        zmk,battery = &vbatt_vddh;
+        zmk,battery = &non_lipo_battery;
     };
 
     /*
      * Encoder B uses XIAO Plus D16 (P0.31 / AIN7), which is shared with XIAO BLE's
      * onboard battery voltage divider (&vbatt). Prioritize the encoder by disabling
-     * &vbatt and reading internal VDDH instead (requires no external GPIO/ADC pin).
+     * &vbatt and reading internal VDD (NRF_SAADC_AIN0 + 8 == NRF_SAADC_INPUT_VDD)
+     * via zmk-feature-non-lipo-battery-management (requires no external GPIO/ADC pin).
      *
-     * Note on battery chemistry:
-     * Default power source is CR2450 (3.0V nominal). See README.md for CR2450
-     * voltage range tuning and LiPo 3.7V conversion notes.
+     * Default power source is CR2450 (3.0V nominal). Voltage thresholds are configured
+     * in config/lalapadgen2mini.conf (CONFIG_ZMK_NON_LIPO_*).
      */
-    vbatt_vddh: vbatt_vddh {
-        compatible = "zmk,battery-nrf-vddh";
+    non_lipo_battery: non_lipo_battery {
+        compatible = "zmk,non-lipo-battery";
+        io-channels = <&adc 8>;
     };
 
     default_transform: keymap_transform_0 {

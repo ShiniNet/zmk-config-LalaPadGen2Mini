@@ -13,12 +13,14 @@
 
 ## バッテリー設定に関する注意（CR2450 / LiPo 3.7V）
 
-* 本構成では **ロータリーエンコーダ（`ENC_B` = `D16` / `P0.31`）を優先** するため、XIAO 標準の分圧バッテリー計測ノード `&vbatt`（`P0.31` / `AIN7` 使用）を無効化し、外部ピンを使わない内部計測 `zmk,battery-nrf-vddh` に切り替えています。
-* **CR2450（公称 3.0V）標準運用時**:
-  * ZMK 標準のバッテリー残量カーブは LiPo（4.2V〜3.45V）基準のため、CR2450 の電圧範囲（約 3.0V〜2.0V）に合わせて正確な残量 % を出すには、非 LiPo 向け電圧範囲設定（例: `zmk-feature-non-lipo-battery-management` 等）の追加・調整が推奨されます。
+* 本構成では **ロータリーエンコーダ（`ENC_B` = `D16` / `P0.31`）を優先** するため、XIAO 標準の分圧バッテリー計測ノード `&vbatt`（`P0.31` / `AIN7` 使用）を無効化し、`zmk-feature-non-lipo-battery-management` により外部ピン不要の内部 `VDD`（`&adc 8`）でバッテリー電圧を測定しています。
+* **CR2450（公称 3.0V）標準設定**（`config/lalapadgen2mini.conf`）:
+  * `CONFIG_ZMK_NON_LIPO_MIN_MV=2000`（0%）
+  * `CONFIG_ZMK_NON_LIPO_MAX_MV=3000`（100%）
+  * `CONFIG_ZMK_NON_LIPO_LOW_MV=1900`（低電圧シャットダウンしきい値）
 * **LiPo 3.7V バッテリーへ換装する場合（パワーユーザー向け）**:
-  * ハードウェア上で CR2450 ホルダーから LiPo コネクタへ換装した場合、バッテリー電圧範囲の設定を LiPo（4.2V〜3.4V）向けへ変更してください。
-  * なお、エンコーダを使用せず XIAO 標準の分圧 ADC（`P0.31`）で LiPo 電圧を直接測定したい場合は、`lalapadgen2mini.dtsi` の `&vbatt` を有効化し、エンコーダ定義を無効化してください。
+  * ハードウェア上で CR2450 ホルダーから LiPo コネクタへ換装した場合は、`config/lalapadgen2mini.conf` の電圧範囲設定を LiPo 向けに変更してください。
+  * なお、エンコーダを使用せず XIAO 標準の分圧 ADC（`P0.31`）で LiPo 電圧（4.2V〜3.4V）を直接測定したい場合は、`lalapadgen2mini.dtsi` の `&vbatt` を有効化し、エンコーダ定義および `CONFIG_ZMK_NON_LIPO_BATTERY_MANAGEMENT` を無効化してください。
 
 ## ビルド対象（`build.yaml`）
 

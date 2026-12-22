@@ -8,6 +8,8 @@ manifest:
       url-base: https://github.com/ShiniNet
     - name: caksoylar
       url-base: https://github.com/caksoylar
+    - name: sekigon-gonnoc
+      url-base: https://github.com/sekigon-gonnoc
   projects:
     - name: zmk
       remote: cormoran
@@ -94,5 +96,8 @@ manifest:
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: e6b467792a1dabef8cfa5c9fd26bfefc9c16662b # main
+    - name: zmk-feature-non-lipo-battery-management
+      remote: sekigon-gonnoc
+      revision: 43fa56f # main (CR2450 voltage range support)
   self:
     path: config
