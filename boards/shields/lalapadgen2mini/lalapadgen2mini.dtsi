@@ -73,12 +73,14 @@
             ;
     };
 
-    /* Rotary Encoders (PEC052-101F-N0012 on D14=P0.09 / D16=P0.31) */
+    /* Rotary Encoders (PEC052-101F-N0012: 12 pulses / 12 detents on D14=P0.09 / D16=P0.31)
+     * ZMK alps,ec11 uses 4x quadrature decoding -> steps = 12 pulses * 4 = 48.
+     */
     left_encoder: encoder_left {
         compatible = "alps,ec11";
         a-gpios = <&gpio0 9 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
         b-gpios = <&gpio0 31 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-        steps = <24>;
+        steps = <48>;
         status = "disabled";
     };
 
@@ -86,7 +88,7 @@
         compatible = "alps,ec11";
         a-gpios = <&gpio0 9 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
         b-gpios = <&gpio0 31 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-        steps = <24>;
+        steps = <48>;
         status = "disabled";
     };
 

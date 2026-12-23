@@ -85,6 +85,12 @@ config ZMK_RUNTIME_TAPDANCE
 config ZMK_RUNTIME_TAPDANCE_STUDIO_RPC
     default y
 
+config ZMK_RUNTIME_SENSOR_ROTATE
+    default y
+
+config ZMK_RUNTIME_SENSOR_ROTATE_STUDIO_RPC
+    default y
+
 # Connection Management: BLE / OS Detection / Default Layer (DYA Studio)
 config ZMK_BLE_MANAGEMENT
     default y

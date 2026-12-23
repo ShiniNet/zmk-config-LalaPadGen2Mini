@@ -83,6 +83,9 @@ manifest:
     - name: zmk-feature-typing-heatmap
       remote: cormoran
       revision: 4be2dd9c8634fc3a525db7d273f78fd720a472a6 # codex/typing-heatmap
+    - name: zmk-behavior-runtime-sensor-rotate
+      remote: cormoran
+      revision: 8b1125ed676c1f5e14145d217984f33d0ebdcef4 # main
     # LaLaPadGen2Mini hardware & web installer modules
     - name: zmk-driver-iqs9151
       remote: ShiniNet
