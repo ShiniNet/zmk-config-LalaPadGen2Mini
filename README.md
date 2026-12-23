@@ -8,7 +8,7 @@
 * **キーマトリクス**: 左右分割 6 列 × 5 行（通常キー 44 キー + 5way スイッチ左右各 5 入力 + 仮想トラックパッドキー 16 入力 = 計 70 ポジション）
 * **ロータリーエンコーダ**: 左右各 1 基（`PEC052-101F-N0012`、`D14=P0.09` / `D16=P0.31`）
 * **トラックパッド**: Azoteq IQS9151（9 Rx × 13 Tx 独自マッピング、I2C `0x56`、`IRQ=D6`）
-  * `ShiniNet/zmk-driver-iqs9151` の `feat/gen2mini-support` ブランチで DTS からの `total-rxs` / `total-txs` / `rx-tx-map` 指定に対応しています。
+  * `ShiniNet/zmk-driver-iqs9151` の `feat/gen2mini-support` ブランチで DTS からの `total-rxs` / `total-txs` / `rx-tx-mapping` 指定に対応しています。
 * **ステータス LED / 充電 LED**: ユーザー RGB LED（`D17=P1.03`, `D18=P1.05`, `D19=P1.07`）、充電 LED（`D15=P0.10`）
 
 ## バッテリー設定に関する注意（CR2450 / LiPo 3.7V）
