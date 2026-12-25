@@ -35,8 +35,14 @@ config ZMK_CUSTOM_SETTINGS_RELAY_NOTIFICATION_QUEUE_SIZE
 config ZMK_CUSTOM_SETTINGS_NOTIFICATION_QUEUE_SIZE
     default 16
 
-config BT_GATT_AUTO_UPDATE_MTU
-    default y
+# Do NOT enable BT_GATT_AUTO_UPDATE_MTU on Central:
+# When Central<->Peripheral ATT MTU > 23 (e.g. 65), multiple 128-bit UUID characteristics
+# pack into a single ATT Read By Type Response. ZMK's split_central_chrc_discovery_func()
+# mutates discover_params in-place for ZMK_SPLIT_BT_INPUT_EVENT_UUID and returns
+# BT_GATT_ITER_CONTINUE, causing Zephyr's parse_characteristic() to advance last_handle
+# past the following characteristic and skip the input-split CCC/CPF descriptors entirely.
+# Keeping MTU=23 on the split link avoids this while relay_event chunks automatically,
+# and Host<->Central BLE MTU exchange (DYA Studio) is still initiated by the host.
 
 config ZMK_FAST_KEYMAP
     default y
@@ -117,7 +123,7 @@ config ZMK_DEFAULT_LAYER_MIN_INDEX
     default 0
 
 config ZMK_DEFAULT_LAYER_MAX_INDEX
-    default 7
+    default 11
 
 config ZMK_DEFAULT_LAYER_STUDIO_RPC
     default y
@@ -168,7 +174,7 @@ config BT_BUF_ACL_TX_COUNT
     default 8
 
 config BT_CONN_TX_MAX
-    default 8
+    default 20
 
 endif
 

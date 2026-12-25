@@ -1,5 +1,9 @@
 #include "lalapadgen2mini_left_hw.dtsi"
 
+&trackpad_split_L {
+    status = "disabled";
+};
+
 &trackpad_listener_L {
     status = "okay";
     device = <&iqs9151>;
