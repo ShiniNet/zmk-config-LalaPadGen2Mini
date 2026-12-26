@@ -161,17 +161,15 @@ endif
 
 if SHIELD_LALAPADGEN2MINI_PERIPHERAL
 
-# Peripheral - BLE Split Relay Queue & Pacing (for 52 IQS9151 settings)
-# Note: ZMK_SPLIT_BLE_PERIPHERAL_POSITION_QUEUE_SIZE is overridden in lalapadgen2mini_*_peripheral.conf.
+# Peripheral - BLE Split Relay Queue & Pacing (for 59 IQS9151 settings)
+# Note: ZMK_SPLIT_BLE_PERIPHERAL_POSITION_QUEUE_SIZE is overridden in lalapadgen2mini_*_peripheral.conf,
+# and BT_BUF_ACL_TX_COUNT is shared across Central/Peripheral in config/lalapadgen2mini.conf.
 
 config ZMK_CUSTOM_SETTINGS_LIST_NOTIFICATION_BATCH_SIZE
     default 2
 
 config ZMK_CUSTOM_SETTINGS_LIST_NOTIFICATION_DELAY_MS
     default 30
-
-config BT_BUF_ACL_TX_COUNT
-    default 8
 
 config BT_CONN_TX_MAX
     default 20

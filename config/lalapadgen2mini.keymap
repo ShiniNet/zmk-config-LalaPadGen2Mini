@@ -57,12 +57,6 @@
             bindings = <&kp>, <&kp>;
         };
 
-        tap_dance_layer_1and2: tap_dance_layer_1and2 {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            bindings = <&mo 1>, <&mo 2>;
-        };
-
         rsr_scroll_v: rsr_scroll_v {
             compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -124,7 +118,7 @@
         };
 
         SECONDARY_LAYER {
-            display-name = "secondary_layer";
+            display-name = "Secondary";
             bindings = <
 &kp NUMBER_1      &kp NUMBER_2       &kp NUMBER_3  &kp NUMBER_4  &kp N5                                     &kp KP_NUMLOCK    &kp KP_NUMBER_7    &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp KP_PLUS
 &kp NUMBER_6      &kp N7             &kp N8        &kp N9        &kp N0                                     &trans            &kp KP_NUMBER_4    &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_MINUS
@@ -138,7 +132,7 @@
         };
 
         TERTIARY_LAYER {
-            display-name = "tertiary_layer";
+            display-name = "Tertiary";
             bindings = <
 &kp EXCLAMATION  &kp AT_SIGN    &kp HASH      &kp DOLLAR            &kp PERCENT                                            &kp PAGE_UP    &kp HOME  &kp UP_ARROW    &kp END    &kp PRINTSCREEN
 &kp CARET        &kp AMPERSAND  &kp ASTERISK  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS                                  &kp PAGE_DOWN  &kp LEFT  &kp DOWN_ARROW  &kp RIGHT  &kp SCROLLLOCK
@@ -152,7 +146,7 @@
         };
 
         SYSTEM_LAYER {
-            display-name = "system_layer";
+            display-name = "System";
             bindings = <
 &kp F1   &kp F2   &kp F3   &kp F4   &kp F5                                    &out OUT_TOG    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2    &bt BT_SEL 3
 &kp F6   &kp F7   &kp F8   &kp F9   &kp F10                                   &sys_reset      &bootloader   &bt BT_CLR    &bt BT_CLR_ALL  &trans

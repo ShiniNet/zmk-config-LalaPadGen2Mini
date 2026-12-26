@@ -7,5 +7,4 @@
 
 &trackpad_split_L {
     status = "disabled";
-    device = <&iqs9151>;
 };
